@@ -75,6 +75,7 @@ class Person:
     date_of_birth_verification: Identity.VerificationMethod
     fpic: str | None
     fpic_verification: Identity.VerificationMethod
+    trust_level: Identity.AssuranceLevel
     preferred_language: str
     nationality: Country | None
     email_addresses: frozenset[PersonEmailAddress]
@@ -330,6 +331,21 @@ class PersonDBApiConnector(ApiConnector):
         else:
             return Identity.VerificationMethod.UNVERIFIED
 
+    def map_assurance_level(self, level: int) -> Identity.AssuranceLevel:
+        """
+        Map PersonDB trust level to Identity assurance level.
+        """
+        if level >= 40:
+            return Identity.AssuranceLevel.HIGHEST
+        elif level >= 30:
+            return Identity.AssuranceLevel.HIGH
+        elif level >= 20:
+            return Identity.AssuranceLevel.MEDIUM
+        elif level >= 10:
+            return Identity.AssuranceLevel.LOW
+        else:
+            return Identity.AssuranceLevel.NONE
+
     def parse_persons(self, results: list[dict[str, Any]]) -> set[Person]:
         """
         Map person database results to identity format.
@@ -358,6 +374,7 @@ class PersonDBApiConnector(ApiConnector):
                 date_of_birth_verification=self.map_verification_method(result.get("dateOfBirthTl", 0)),
                 fpic=fpic,
                 fpic_verification=fpic_verification,
+                trust_level=self.map_assurance_level(result.get("trustLevel", 0)),
                 preferred_language=self.parse_language(result.get("preferredLanguage")),
                 nationality=self.parse_nationality(result.get("nationality")),
                 email_addresses=self.parse_email_addresses(result),

@@ -481,6 +481,7 @@ def get_or_create_identity_from_persondb(person: Person, request: HttpRequest | 
         surname_display=person.surname_display,
         date_of_birth=person.date_of_birth,
         preferred_language=person.preferred_language,
+        assurance_level=person.trust_level,
         fpic=person.fpic,
         uid=get_username_from_person_accounts(person.accounts),
     )

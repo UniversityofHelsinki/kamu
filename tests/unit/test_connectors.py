@@ -81,6 +81,7 @@ class PersonDBConnectorTests(TestCase):
             "officialSurnamesTl": 30,
             "preferredGivenName": "Test",
             "preferredSurname": "User",
+            "trustLevel": 30,
             "preferredLanguage": "fi",
             "nationality": null,
             "extEmail": "tester@example.com",

@@ -719,6 +719,7 @@ class MembershipInviteTests(BaseTestCase):
         self.assertEqual(response.status_code, 200)
         identity = Identity.objects.get(fpic="010181-900C")
         self.assertTrue(Membership.objects.filter(role=self.role, identity=identity).exists())
+        self.assertEqual(identity.assurance_level, Identity.AssuranceLevel.HIGH)
         self.assertEqual(identity.display_name(), "Test User")
         self.assertTrue(
             Identifier.objects.filter(

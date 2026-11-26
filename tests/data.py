@@ -296,6 +296,7 @@ PERSONS: dict[str, Any] = {
         date_of_birth_verification=Identity.VerificationMethod.SELF_ASSURED,
         fpic="010181-900C",
         fpic_verification=Identity.VerificationMethod.STRONG,
+        trust_level=Identity.AssuranceLevel.HIGH,
         preferred_language="fi",
         nationality=None,
         email_addresses=frozenset(
