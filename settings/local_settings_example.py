@@ -222,6 +222,14 @@ PERSONDB_IMPORT_USERNAME_FROM_ACCOUNT_SUBTYPES: list[int] = [1000]
 PERSONDB_IMPORT_IGNORE_ACCOUNT_TYPES_IN_DUPLICATE_CHECK: list[int] = []
 PERSONDB_IMPORT_IGNORE_ACCOUNT_SUBTYPES_IN_DUPLICATE_CHECK: list[int] = []
 
+# If true, set allow authentication with unverified and/or single contact during PersonDB import, unless contacts are
+# verified or there are skip conditions. By default, skip setting attributes if user has any accounts, FPIC or
+# assurance level is at least high.
+PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES: bool = False
+PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_ACCOUNT: bool = True
+PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_FPIC: bool = True
+PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_ASSURANCE_LEVEL: int = 30  # At least high.
+
 LDAP_SETTINGS: dict[str, Any] = {
     "HOST": "127.0.0.1",
     "PORT": 389,

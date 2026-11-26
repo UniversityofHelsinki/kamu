@@ -331,5 +331,37 @@ PERSONS: dict[str, Any] = {
                 PersonAccount(username="adminuser", account_type=8, account_subtype=8000),
             ]
         ),
-    )
+    ),
+    "accountless": Person(
+        person_uuid="12345678-1234-1234-1234-123456789099",
+        given_names="Accountless",
+        given_names_verification=Identity.VerificationMethod.EXTERNAL,
+        surname="User",
+        surname_verification=Identity.VerificationMethod.EXTERNAL,
+        given_name_display="Test",
+        surname_display="User",
+        date_of_birth=datetime.date(1981, 1, 1),
+        date_of_birth_verification=Identity.VerificationMethod.SELF_ASSURED,
+        fpic="",
+        fpic_verification=Identity.VerificationMethod.UNVERIFIED,
+        trust_level=Identity.AssuranceLevel.MEDIUM,
+        preferred_language="sv",
+        nationality=None,
+        email_addresses=frozenset(
+            [
+                PersonEmailAddress(address="tester@example.com", verified=False, public=False),
+            ]
+        ),
+        phone_numbers=frozenset([]),
+        identifiers=frozenset(
+            [
+                PersonIdentifier(
+                    type=Identifier.Type.PERSON,
+                    value="12345678-1234-1234-1234-123456789099",
+                    verification_level=Identity.VerificationMethod.UNVERIFIED,
+                ),
+            ]
+        ),
+        accounts=frozenset([]),
+    ),
 }

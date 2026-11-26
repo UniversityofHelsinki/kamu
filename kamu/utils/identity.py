@@ -465,6 +465,88 @@ def get_username_from_person_accounts(accounts: frozenset[PersonAccount]) -> str
     return uid
 
 
+def set_authentication_attributes(identity: Identity, person: Person) -> None:
+    """
+    Allow authentication with unverified and or single contact, if both email address and phone number are not
+    imported, or they are unverified.
+
+    If identity has any accounts, FPIC or assurance level is at least high, do not permit allowance by default, because
+    the identity may have sensitive information in accounts, other means to login, or they require a higher validation.
+    This can be overridden by settings.
+    """
+    if not getattr(settings, "PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES", False):
+        return
+    if getattr(settings, "PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_ACCOUNT", True) and (
+        identity.uid or person.accounts
+    ):
+        return
+    if getattr(settings, "PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_FPIC", True) and identity.fpic:
+        return
+    assurance_level_limit = getattr(settings, "PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_ASSURANCE_LEVEL", 30)
+    if assurance_level_limit and identity.assurance_level >= assurance_level_limit:
+        return
+
+    email_address = identity.email_address(unverified=False)
+    if email_address:
+        email_address_is_verified = True
+    else:
+        email_address = identity.email_address(unverified=True)
+        email_address_is_verified = False
+    phone_number = identity.phone_number(unverified=False)
+    if phone_number:
+        phone_number_is_verified = True
+    else:
+        phone_number = identity.phone_number(unverified=True)
+        phone_number_is_verified = False
+
+    # If both contacts are verified, do not allow authentication exceptions.
+    if email_address_is_verified and phone_number_is_verified:
+        return
+
+    # If both contacts exist, allow authentication with unverified contact.
+    elif email_address and phone_number:
+        identity.allow_auth_with_unverified_contact = True
+        audit_log.info(
+            "Allowed authentication with unverified contact",
+            category="authentication",
+            action="update",
+            outcome="success",
+            objects=[identity],
+            log_to_db=True,
+        )
+        identity.save()
+        return
+
+    # If either contact is verified, allow authentication with single contact.
+    elif email_address_is_verified or phone_number_is_verified:
+        identity.allow_auth_with_single_contact = True
+        audit_log.info(
+            "Allowed authentication with single contact",
+            category="authentication",
+            action="update",
+            outcome="success",
+            objects=[identity],
+            log_to_db=True,
+        )
+        identity.save()
+        return
+
+    # If either contact exists, allow authentication with single unverified contact.
+    elif email_address or phone_number:
+        identity.allow_auth_with_single_contact = True
+        identity.allow_auth_with_unverified_contact = True
+        audit_log.info(
+            "Allowed authentication with single, unverified contact",
+            category="authentication",
+            action="update",
+            outcome="success",
+            objects=[identity],
+            log_to_db=True,
+        )
+        identity.save()
+    return
+
+
 def get_or_create_identity_from_persondb(person: Person, request: HttpRequest | None = None) -> Identity:
     """
     Create Identity from Person.
@@ -551,6 +633,7 @@ def get_or_create_identity_from_persondb(person: Person, request: HttpRequest | 
             objects=[identifier_object, identity],
             log_to_db=True,
         )
+    set_authentication_attributes(identity, person)
     return identity
 
 

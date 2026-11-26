@@ -2,10 +2,17 @@
 Unit tests for identities.
 """
 
+from dataclasses import replace
+
 from django.core.exceptions import MultipleObjectsReturned
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
+from kamu.connectors.persondb import (
+    PersonAccount,
+    PersonEmailAddress,
+    PersonPhoneNumber,
+)
 from kamu.models.identity import EmailAddress, Identifier, Identity, PhoneNumber
 from kamu.utils.audit import AuditLog
 from kamu.utils.identity import get_or_create_identity_from_persondb
@@ -122,3 +129,57 @@ class IdentityImportTests(TestCase):
             get_or_create_identity_from_persondb(person)
         except MultipleObjectsReturned:
             self.fail("get_or_create_identity_from_persondb raised MultipleObjectsReturned")
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    def test_identity_import_auth_attributes(self):
+        person = PERSONS.get("accountless")
+        identity = get_or_create_identity_from_persondb(person)
+        self.assertTrue(identity.allow_auth_with_single_contact)
+        self.assertTrue(identity.allow_auth_with_unverified_contact)
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    def test_identity_import_auth_attributes_skip_if_fpic(self):
+        person = PERSONS.get("accountless")
+        person_mod = replace(person, fpic="010180-9999")
+        identity = get_or_create_identity_from_persondb(person_mod)
+        self.assertFalse(identity.allow_auth_with_single_contact)
+        self.assertFalse(identity.allow_auth_with_unverified_contact)
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    def test_identity_import_auth_attributes_skip_if_accounts(self):
+        person = PERSONS.get("accountless")
+        person_mod = replace(
+            person, accounts=frozenset([PersonAccount(username="testuser", account_type=1, account_subtype=1000)])
+        )
+        identity = get_or_create_identity_from_persondb(person_mod)
+        self.assertFalse(identity.allow_auth_with_single_contact)
+        self.assertFalse(identity.allow_auth_with_unverified_contact)
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES_SKIP_IF_ASSURANCE_LEVEL=20)
+    def test_identity_import_auth_attributes_skip_if_trust_level(self):
+        person = PERSONS.get("accountless")
+        identity = get_or_create_identity_from_persondb(person)
+        self.assertFalse(identity.allow_auth_with_single_contact)
+        self.assertFalse(identity.allow_auth_with_unverified_contact)
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    def test_identity_import_auth_attributes_both_contacts_exist(self):
+        person = PERSONS.get("accountless")
+        person_mod = replace(
+            person, phone_numbers=frozenset([PersonPhoneNumber(number="+358401234567", verified=True, public=True)])
+        )
+        identity = get_or_create_identity_from_persondb(person_mod)
+        self.assertFalse(identity.allow_auth_with_single_contact)
+        self.assertTrue(identity.allow_auth_with_unverified_contact)
+
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    def test_identity_import_auth_attributes_single_contact_verified(self):
+        person = PERSONS.get("accountless")
+        person_mod = replace(
+            person,
+            email_addresses=frozenset([PersonEmailAddress(address="test@example.com", verified=True, public=True)]),
+        )
+        identity = get_or_create_identity_from_persondb(person_mod)
+        self.assertTrue(identity.allow_auth_with_single_contact)
+        self.assertFalse(identity.allow_auth_with_unverified_contact)

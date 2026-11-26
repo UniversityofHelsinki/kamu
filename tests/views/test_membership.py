@@ -721,11 +721,14 @@ class MembershipInviteTests(BaseTestCase):
         self.assertTrue(Membership.objects.filter(role=self.role, identity=identity).exists())
         self.assertEqual(identity.assurance_level, Identity.AssuranceLevel.HIGH)
         self.assertEqual(identity.display_name(), "Test User")
+        self.assertEqual(identity.uid, "testuser")
         self.assertTrue(
             Identifier.objects.filter(
                 identity=identity, type=Identifier.Type.PERSON, value=person.person_uuid
             ).exists()
         )
+        self.assertFalse(identity.allow_auth_with_single_contact)
+        self.assertFalse(identity.allow_auth_with_unverified_contact)
         for log_message in [
             "Identity created.",
             "Email address added to identity Test User",
@@ -737,6 +740,40 @@ class MembershipInviteTests(BaseTestCase):
             "tester@example.org",
             "+358401234567",
             "+358501234567",
+        ]:
+            self.assertTrue(
+                any(log_message in str(call_args) for call_args in mock_logger.log.call_args_list),
+                f"'{log_message}' not found in log calls: {mock_logger.log.call_args_list}",
+            )
+        self.assertEqual(len(mail.outbox), 1)
+
+    @override_settings(LDAP_SEARCH_FOR_INVITES=False)
+    @override_settings(PERSONDB_SEARCH_FOR_INVITES=True)
+    @override_settings(PERSONDB_IMPORT_SET_AUTH_ATTRIBUTES=True)
+    @mock.patch("kamu.connectors.persondb.PersonDBApiConnector.get_person")
+    @mock.patch("kamu.utils.audit.logger_audit")
+    def test_add_role_with_persondb_set_auth_attributes(self, mock_logger, mock_persondb):
+        person = PERSONS.get("accountless")
+        mock_persondb.return_value = person
+        url = f"{self.url}person/{person.person_uuid}/"
+        response = self.client.post(
+            url,
+            {
+                "start_date": timezone.now().date(),
+                "expire_date": timezone.now().date() + datetime.timedelta(days=7),
+                "reason": "Because",
+            },
+            follow=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        identity = Identity.objects.get(given_names="Accountless")
+        self.assertTrue(Membership.objects.filter(role=self.role, identity=identity).exists())
+        self.assertEqual(identity.uid, None)
+        self.assertTrue(identity.allow_auth_with_single_contact)
+        self.assertTrue(identity.allow_auth_with_unverified_contact)
+        for log_message in [
+            "Identity created.",
+            "Allowed authentication with single, unverified contact",
         ]:
             self.assertTrue(
                 any(log_message in str(call_args) for call_args in mock_logger.log.call_args_list),
