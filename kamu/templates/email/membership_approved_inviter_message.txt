@@ -1,0 +1,9 @@
+{% load i18n %}{% blocktrans %}Hi
+
+You have sent {{ invited }} a Kamu invitation for the role {{ role }}.
+
+{{ approver }} has approved the invitation, so the person invited can now register with Kamu and receive the permitted services (e.g to activate the user account).
+
+If the invitee already has a user account, its validity and any associated access rights will be automatically updated with the new membership.{% endblocktrans %}
+
+{% trans "For more information about Kamu, search for guide 5016 on the Helpdesk's website." %}

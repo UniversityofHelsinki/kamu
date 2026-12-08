@@ -1,6 +1,8 @@
+import logging
 from textwrap import wrap
 
 from django.conf import settings
+from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.db.models import QuerySet
 from django.http import HttpRequest
@@ -15,6 +17,8 @@ from kamu.models.identity import Identity
 from kamu.models.membership import Membership
 from kamu.models.role import Requirement, Role
 from kamu.utils.generic import create_help_link
+
+logger = logging.getLogger(__name__)
 
 
 def _send_email(subject: str, message: str, recipient_list: list[str], from_email: str | None = None) -> bool:
@@ -309,6 +313,72 @@ def send_cancellation_notification_to_member(membership: Membership, email_addre
     finally:
         translation.activate(cur_language)
     return _send_email(subject, wrap_message(message), recipient_list=[email_address])
+
+
+def _send_approval_notification_to_inviter(
+    membership: Membership,
+    approver: User,
+    subject_template: str = "",
+    message_template: str = "",
+) -> bool:
+    inviter_identity = (
+        membership.inviter.identity if membership.inviter and hasattr(membership.inviter, "identity") else None
+    )
+    approver_identity = approver.identity if approver and hasattr(approver, "identity") else None
+    if not inviter_identity or not approver_identity:
+        return False
+    inviter_email = inviter_identity.email_address()
+    if not inviter_email:
+        return False
+    cur_language = translation.get_language()
+    try:
+        translation.activate(inviter_identity.preferred_language)
+        subject = render_to_string(subject_template)
+        message = render_to_string(
+            message_template,
+            {
+                "role": membership.role.name(),
+                "approver": approver_identity.display_name(),
+                "invited": (
+                    membership.identity.display_name()
+                    if membership.identity
+                    else f"{membership.invite_given_name} {membership.invite_surname}"
+                ),
+            },
+        )
+    except TemplateDoesNotExist as e:
+        logger.error("Template does not exist: %s", e)
+        return False
+    finally:
+        translation.activate(cur_language)
+    return _send_email(subject, wrap_message(message), recipient_list=[inviter_email])
+
+
+def send_approval_notification_to_inviter(membership: Membership) -> bool:
+    """
+    Send an approval notification email to the inviter.
+    """
+    if not membership.approver:
+        return False
+    return _send_approval_notification_to_inviter(
+        membership,
+        membership.approver,
+        subject_template="email/membership_approved_inviter_subject.txt",
+        message_template="email/membership_approved_inviter_message.txt",
+    )
+
+
+def send_rejection_notification_to_inviter(membership: Membership, actor: User) -> bool:
+    """
+    Send a rejection notification email to the inviter.
+    """
+
+    return _send_approval_notification_to_inviter(
+        membership,
+        actor,
+        subject_template="email/membership_rejected_inviter_subject.txt",
+        message_template="email/membership_rejected_inviter_message.txt",
+    )
 
 
 def send_primary_email_changed_notification(

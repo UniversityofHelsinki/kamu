@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:31+0200\n"
+"POT-Creation-Date: 2026-12-09 16:21+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2384,6 +2384,8 @@ msgstr ""
 #: kamu/templates/email/expire_notification_member_message.txt
 #: kamu/templates/email/invite_email_message.txt
 #: kamu/templates/email/membership_add_message.txt
+#: kamu/templates/email/membership_approved_inviter_message.txt
+#: kamu/templates/email/membership_rejected_inviter_message.txt
 #: kamu/templates/email/missing_requirement_message.txt
 msgid ""
 "For more information about Kamu, search for guide 5016 on the Helpdesk's "
@@ -2516,6 +2518,36 @@ msgstr ""
 msgid "You’ve been granted a new role at the university"
 msgstr "Sinulle on myönnetty uusi rooli yliopistolla"
 
+#: kamu/templates/email/membership_approved_inviter_message.txt
+#, python-format
+msgid ""
+"Hi\n"
+"\n"
+"You have sent %(invited)s a Kamu invitation for the role %(role)s.\n"
+"\n"
+"%(approver)s has approved the invitation, so the person invited can now "
+"register with Kamu and receive the permitted services (e.g to activate the "
+"user account).\n"
+"\n"
+"If the invitee already has a user account, its validity and any associated "
+"access rights will be automatically updated with the new membership."
+msgstr ""
+"Hei\n"
+"\n"
+"Olet lähettänyt henkilölle %(invited)s Kamu-kutsun rooliin %(role)s.\n"
+"\n"
+"%(approver)s on käynyt hyväksymässä kutsun, joten kutsuttu henkilö pääsee "
+"nyt rekisteröitymään Kamuun ja saa hänelle sallitut palvelut (esim. "
+"aktivoida käyttäjätunnuksen).\n"
+"\n"
+"Mikäli kutsutulla on jo entuudestaan käyttäjätunnus, sen voimassaolo ja "
+"mahdolliset käyttövaltuudet päivittyvät uuden jäsenyyden myötä "
+"automaattisesti."
+
+#: kamu/templates/email/membership_approved_inviter_subject.txt
+msgid "The invitation you sent via Kamu has been accepted"
+msgstr "Kamusta lähettämäsi kutsu on hyväksytty"
+
 #: kamu/templates/email/membership_approved_member_message.txt
 #, python-format
 msgid ""
@@ -2559,6 +2591,34 @@ msgstr ""
 #: kamu/templates/email/membership_cancelled_member_subject.txt
 msgid "Your role membership has been cancelled"
 msgstr "Jäsenyytesi rooliin on peruttu"
+
+#: kamu/templates/email/membership_rejected_inviter_message.txt
+#, python-format
+msgid ""
+"Hi\n"
+"\n"
+"You have sent a Kamu invitation for the role %(role)s. %(approver)s has "
+"declined the invitation.\n"
+"\n"
+"You can contact the person who declined the invitation to ask why the "
+"invitation has been declined or look through the list of roles to find one "
+"that is more suitable for the invitee.\n"
+"\n"
+"Person invited to the role: %(invited)s."
+msgstr ""
+"Hei\n"
+"\n"
+"Olet lähettänyt Kamu-kutsun rooliin %(role)s. %(approver)s on hylännyt "
+"kutsun.\n"
+"\n"
+"Voit ottaa yhteyttä hylkääjään ja tiedustella hylkäämisen syytä tai etsiä "
+"roolivalikoimasta jonkin kutsutulle sopivamman roolin.\n"
+"\n"
+"Rooliin kutsuttu henkilö: %(invited)s."
+
+#: kamu/templates/email/membership_rejected_inviter_subject.txt
+msgid "The invitation you sent via Kamu has been declined"
+msgstr "Kamusta lähettämäsi kutsu on hylätty"
 
 #: kamu/templates/email/membership_rejected_member_message.txt
 #, python-format

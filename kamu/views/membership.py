@@ -24,10 +24,12 @@ from kamu.connectors import ApiError
 from kamu.connectors.email import (
     create_invite_message,
     send_add_email,
+    send_approval_notification_to_inviter,
     send_approval_notification_to_member,
     send_cancellation_notification_to_member,
     send_invite_email,
     send_notify_approvers_email,
+    send_rejection_notification_to_inviter,
 )
 from kamu.connectors.ldap import LDAP_SIZELIMIT_EXCEEDED, ldap_search
 from kamu.connectors.persondb import Person, PersonDBApiConnector
@@ -247,6 +249,7 @@ class MembershipDetailView(LoginRequiredMixin, DetailView[Membership]):
                     send_approval_notification_to_member(
                         membership=self.object, email_address=notify_email, lang=notify_language
                     )
+                send_approval_notification_to_inviter(membership=self.object)
                 messages.add_message(
                     request,
                     messages.INFO,
@@ -364,6 +367,8 @@ class MembershipDetailView(LoginRequiredMixin, DetailView[Membership]):
                 send_cancellation_notification_to_member(
                     membership=self.object, email_address=notify_email, lang=notify_language
                 )
+            if not self.object.approver:
+                send_rejection_notification_to_inviter(membership=self.object, actor=self.request.user)
 
     @method_decorator(csrf_protect)
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:

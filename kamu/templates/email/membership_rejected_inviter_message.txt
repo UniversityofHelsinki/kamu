@@ -1,0 +1,9 @@
+{% load i18n %}{% blocktrans %}Hi
+
+You have sent a Kamu invitation for the role {{ role }}. {{ approver }} has declined the invitation.
+
+You can contact the person who declined the invitation to ask why the invitation has been declined or look through the list of roles to find one that is more suitable for the invitee.
+
+Person invited to the role: {{ invited }}.{% endblocktrans %}
+
+{% trans "For more information about Kamu, search for guide 5016 on the Helpdesk's website." %}

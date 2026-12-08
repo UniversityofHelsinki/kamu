@@ -13,7 +13,7 @@ from django.core import mail
 from django.test import Client, override_settings
 from django.utils import timezone
 
-from kamu.models.identity import Identifier, Identity, PhoneNumber
+from kamu.models.identity import EmailAddress, Identifier, Identity, PhoneNumber
 from kamu.models.membership import Membership
 from kamu.models.role import Permission as KamuPermission
 from kamu.models.token import Token
@@ -178,6 +178,9 @@ class MembershipViewTests(BaseTestCase):
     @patch("kamu.utils.audit.logger_audit")
     def test_approve_membership(self, mock_logger):
         self.role.approvers.add(self.group)
+        EmailAddress.objects.create(
+            identity=self.superidentity, address="inviter@example.org", verified=timezone.now()
+        )
         response = self.client.post(self.url, {"approve_membership": "approve"}, follow=True)
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("Approval required", response.content.decode("utf-8"))
@@ -194,6 +197,8 @@ class MembershipViewTests(BaseTestCase):
         )
         self.assertIn("invited_user@example.org", mail.outbox[0].to)
         self.assertIn("has been approved", mail.outbox[0].body)
+        self.assertIn("inviter@example.org", mail.outbox[1].to)
+        self.assertIn("has approved the invitation", mail.outbox[1].body)
 
     def test_disallow_approve_expired_membership(self):
         self.role.approvers.add(self.group)
@@ -392,6 +397,9 @@ class MembershipViewTests(BaseTestCase):
     @patch("kamu.utils.audit.logger_audit")
     def test_reject_membership(self, mock_logger):
         self.role.approvers.add(self.group)
+        EmailAddress.objects.create(
+            identity=self.superidentity, address="inviter@example.org", verified=timezone.now()
+        )
         response = self.client.post(self.url, {"cancel_membership": "cancel"}, follow=True)
         self.assertEqual(response.status_code, 200)
         self.assertIn("Membership cancelled", response.content.decode("utf-8"))
@@ -409,6 +417,8 @@ class MembershipViewTests(BaseTestCase):
         )
         self.assertIn("invited_user@example.org", mail.outbox[0].to)
         self.assertIn("Your role membership has been rejected", mail.outbox[0].subject)
+        self.assertIn("inviter@example.org", mail.outbox[1].to)
+        self.assertIn("The invitation you sent via Kamu has been declined", mail.outbox[1].subject)
 
     @patch("kamu.utils.audit.logger_audit")
     def test_cancel_membership(self, mock_logger):
