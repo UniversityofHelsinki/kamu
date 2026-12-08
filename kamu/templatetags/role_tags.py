@@ -26,3 +26,10 @@ def role_allows_permission(
     elif value and role.get_permissions().filter(type=permission_type, value=value).exists():
         return True
     return False
+
+
+@register.filter
+def has_any(list_a: list[str], list_b: list[str]) -> bool:
+    if not list_a or not list_b:
+        return False
+    return not set(list_a).isdisjoint(list_b)

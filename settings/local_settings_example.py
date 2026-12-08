@@ -338,7 +338,13 @@ ACCOUNT_ACTIONS: dict[str, str] = {
     "lightaccount": "create",
     "account": "https://localhost/accountactivation",
     "externalaccount": "https://localhost/accountactivation",
+    "adminaccount": "https://localhost/accountactivation",
 }
+
+# Used to show granted account types in membership invite and role view. List includes keys in ACCOUNT_ACTIONS.
+AD_ACCOUNT_TYPES: list[str] = ["account"]
+ADMIN_ACCOUNT_TYPES: list[str] = ["adminaccount"]
+
 # Skip notifications for external account activation by default as there is no way to know if account is already
 # created
 SKIP_EXTERNAL_ACCOUNT_ACTIVATION_NOTIFICATIONS: bool = True

@@ -634,6 +634,8 @@ class BaseMembershipInviteView(LoginRequiredMixin, CreateView[Membership, Member
         """
         context = super().get_context_data(**kwargs)
         context["role"] = get_object_or_404(Role, pk=self.kwargs.get("role_pk"))
+        context["ad_account_types"] = getattr(settings, "AD_ACCOUNT_TYPES", [])
+        context["admin_account_types"] = getattr(settings, "ADMIN_ACCOUNT_TYPES", [])
         return context
 
     def get_form_kwargs(self) -> dict[str, Any]:

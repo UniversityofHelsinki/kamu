@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 09:26+0200\n"
+"POT-Creation-Date: 2026-12-08 15:31+0200\n"
 "Language: EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3446,66 +3446,6 @@ msgid "No"
 msgstr ""
 
 #: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of ordinary AD user account with A5e licence"
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role enables the user to register a standard AD user account equivalent "
-"to those used by university employees and students. The account provides "
-"full access to university Windows computers, Microsoft 365 services, and "
-"other resources available through a normal university user account."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"If the user only needs access to limited web services and does not need to "
-"use university-managed Windows computers, please consider assigning a more "
-"limited user account instead."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of ordinary AD user account without A5e licence"
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role enables the user to register a standard AD user account and access "
-"Microsoft 365 services. The user cannot access university-managed Windows "
-"computers and may not be able to use certain services unless a separate A5e "
-"licence is assigned."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of limited user account"
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role allows the user to register a limited user account. This account "
-"grants access solely to the limited web services defined by the assigned "
-"role."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"If the user requires access to university computers, a university email "
-"address, or Microsoft 365 services, please select a role that provides a "
-"standard AD account."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid "No user account allowed"
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role does not permit the user to register a University of Helsinki user "
-"account. If the user needs an account, please select the appropriate role "
-"that allows for registration."
-msgstr ""
-
-#: kamu/templates/membership/membership_invite.html
 msgid "Subject"
 msgstr ""
 
@@ -3620,6 +3560,77 @@ msgstr ""
 
 #: kamu/templates/membership/verification_form.html
 msgid "Verification phone number"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of ordinary AD user account with A5e licence"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register a standard AD user account equivalent "
+"to those used by university employees and students. The account provides "
+"full access to university Windows computers, Microsoft 365 services, and "
+"other resources available through a normal university user account."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"If the user only needs access to limited web services and does not need to "
+"use university-managed Windows computers, please consider assigning a more "
+"limited user account instead."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of ordinary AD user account without A5e licence"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register a standard AD user account and access "
+"Microsoft 365 services. The user cannot access university-managed Windows "
+"computers and may not be able to use certain services unless a separate A5e "
+"licence is assigned."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of administration account"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register an administration account. This "
+"account is intended for administration purposes and may have elevated "
+"privileges."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of limited user account"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role allows the user to register a limited user account. This account "
+"grants access solely to the limited web services defined by the assigned "
+"role."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"If the user requires access to university computers, a university email "
+"address, or Microsoft 365 services, please select a role that provides a "
+"standard AD account."
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid "No user account allowed"
+msgstr ""
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role does not permit the user to register a University of Helsinki user "
+"account. If the user needs an account, please select the appropriate role "
+"that allows for registration."
 msgstr ""
 
 #: kamu/templates/role/role_detail.html

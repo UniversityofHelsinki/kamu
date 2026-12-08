@@ -7,6 +7,7 @@ from unittest import mock
 from django.contrib.auth.models import Group, Permission
 from django.test import Client, override_settings
 
+from kamu.models.role import Permission as KamuPermission
 from kamu.utils.auth import set_default_permissions
 from kamu.views.role import RoleListApproverView, RoleListInviterView, RoleListOwnerView
 from tests.setup import BaseTestCase
@@ -108,11 +109,13 @@ class RoleViewTests(BaseTestCase):
         requirement = self.create_requirement()
         permission.requirements.add(requirement)
         url = f"{self.url}{self.role.pk}/"
+        self.role.permissions.create(type=KamuPermission.Type.ACCOUNT, identifier="account", value="account", cost=0)
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertIn(self.role.name(), response.content.decode("utf-8"))
         self.assertIn(permission.name(), response.content.decode("utf-8"))
         self.assertIn(requirement.name(), response.content.decode("utf-8"))
+        self.assertIn("Allows registration of ordinary AD user account", response.content.decode("utf-8"))
 
     def test_show_role_list(self):
         self.create_superidentity()

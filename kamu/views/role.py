@@ -62,6 +62,8 @@ class RoleDetailView(LoginRequiredMixin, DetailView[Role]):
             context["is_inviter"] = True
         if self.object.is_approver(user):
             context["is_approver"] = True
+        context["ad_account_types"] = getattr(settings, "AD_ACCOUNT_TYPES", [])
+        context["admin_account_types"] = getattr(settings, "ADMIN_ACCOUNT_TYPES", [])
         return context
 
 

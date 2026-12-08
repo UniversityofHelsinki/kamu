@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 09:26+0200\n"
+"POT-Creation-Date: 2026-12-08 15:31+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3787,87 +3787,6 @@ msgid "No"
 msgstr "Nej"
 
 #: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of ordinary AD user account with A5e licence"
-msgstr "Tillåter registrering av vanligt AD-användarkonto med A5e-licens"
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role enables the user to register a standard AD user account equivalent "
-"to those used by university employees and students. The account provides "
-"full access to university Windows computers, Microsoft 365 services, and "
-"other resources available through a normal university user account."
-msgstr ""
-"Denna roll gör det möjligt för användaren att registrera ett standard AD-"
-"användarkonto som motsvarar de som används av universitetets anställda och "
-"studenter. Kontot ger full tillgång till universitetets Windows-datorer, "
-"Microsoft 365-tjänster och andra resurser som är tillgängliga via ett "
-"normalt universitetsanvändarkonto."
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"If the user only needs access to limited web services and does not need to "
-"use university-managed Windows computers, please consider assigning a more "
-"limited user account instead."
-msgstr ""
-"Om användaren endast behöver tillgång till begränsade webbplatstjänster och "
-"inte behöver använda universitetets Windows-datorer, överväg att tilldela "
-"ett mer begränsat användarkonto istället."
-
-#: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of ordinary AD user account without A5e licence"
-msgstr "Tillåter registrering av vanligt AD-användarkonto utan A5e-licens"
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role enables the user to register a standard AD user account and access "
-"Microsoft 365 services. The user cannot access university-managed Windows "
-"computers and may not be able to use certain services unless a separate A5e "
-"licence is assigned."
-msgstr ""
-"Denna roll gör det möjligt för användaren att registrera ett standard AD-"
-"användarkonto och få tillgång till Microsoft 365-tjänster. Användaren kan "
-"inte komma åt universitetets Windows-datorer och kan inte använda vissa "
-"tjänster om inte en separat A5e-licens tilldelas."
-
-#: kamu/templates/membership/membership_invite.html
-msgid "Allows registration of limited user account"
-msgstr "Tillåter registrering av begränsat användarkonto"
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role allows the user to register a limited user account. This account "
-"grants access solely to the limited web services defined by the assigned "
-"role."
-msgstr ""
-"Denna roll gör det möjligt för användaren att registrera ett begränsat "
-"användarkonto. Detta konto ger endast tillgång till de begränsade "
-"webbtjänster som definieras av den tilldelade rollen."
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"If the user requires access to university computers, a university email "
-"address, or Microsoft 365 services, please select a role that provides a "
-"standard AD account."
-msgstr ""
-"Om användaren behöver tillgång till universitetets datorer, en universitets-"
-"e-postadress eller Microsoft 365-tjänster, välj en roll som ger ett standard "
-"AD-konto."
-
-#: kamu/templates/membership/membership_invite.html
-msgid "No user account allowed"
-msgstr "Ingen användarkonto tillåtet"
-
-#: kamu/templates/membership/membership_invite.html
-msgid ""
-"This role does not permit the user to register a University of Helsinki user "
-"account. If the user needs an account, please select the appropriate role "
-"that allows for registration."
-msgstr ""
-"Denna roll tillåter inte användaren att registrera ett användarkonto vid "
-"Helsingfors universitet. Om användaren behöver ett konto, välj den lämpliga "
-"rollen som tillåter registrering."
-
-#: kamu/templates/membership/membership_invite.html
 msgid "Subject"
 msgstr "Ämne"
 
@@ -3993,6 +3912,101 @@ msgstr ""
 #: kamu/templates/membership/verification_form.html
 msgid "Verification phone number"
 msgstr "Verifieringsnummer"
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of ordinary AD user account with A5e licence"
+msgstr "Tillåter registrering av vanligt AD-användarkonto med A5e-licens"
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register a standard AD user account equivalent "
+"to those used by university employees and students. The account provides "
+"full access to university Windows computers, Microsoft 365 services, and "
+"other resources available through a normal university user account."
+msgstr ""
+"Denna roll gör det möjligt för användaren att registrera ett standard AD-"
+"användarkonto som motsvarar de som används av universitetets anställda och "
+"studenter. Kontot ger full tillgång till universitetets Windows-datorer, "
+"Microsoft 365-tjänster och andra resurser som är tillgängliga via ett "
+"normalt universitetsanvändarkonto."
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"If the user only needs access to limited web services and does not need to "
+"use university-managed Windows computers, please consider assigning a more "
+"limited user account instead."
+msgstr ""
+"Om användaren endast behöver tillgång till begränsade webbplatstjänster och "
+"inte behöver använda universitetets Windows-datorer, överväg att tilldela "
+"ett mer begränsat användarkonto istället."
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of ordinary AD user account without A5e licence"
+msgstr "Tillåter registrering av vanligt AD-användarkonto utan A5e-licens"
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register a standard AD user account and access "
+"Microsoft 365 services. The user cannot access university-managed Windows "
+"computers and may not be able to use certain services unless a separate A5e "
+"licence is assigned."
+msgstr ""
+"Denna roll gör det möjligt för användaren att registrera ett standard AD-"
+"användarkonto och få tillgång till Microsoft 365-tjänster. Användaren kan "
+"inte komma åt universitetets Windows-datorer och kan inte använda vissa "
+"tjänster om inte en separat A5e-licens tilldelas."
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of administration account"
+msgstr "Tillåter registrering av administrationskonto"
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role enables the user to register an administration account. This "
+"account is intended for administration purposes and may have elevated "
+"privileges."
+msgstr ""
+"Denna roll gör det möjligt för användaren att registrera ett "
+"administrationskonto. Detta konto är avsett för administrativa ändamål och "
+"kan ha utökade behörigheter."
+
+#: kamu/templates/role/account_types.html
+msgid "Allows registration of limited user account"
+msgstr "Tillåter registrering av begränsat användarkonto"
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role allows the user to register a limited user account. This account "
+"grants access solely to the limited web services defined by the assigned "
+"role."
+msgstr ""
+"Denna roll gör det möjligt för användaren att registrera ett begränsat "
+"användarkonto. Detta konto ger endast tillgång till de begränsade "
+"webbtjänster som definieras av den tilldelade rollen."
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"If the user requires access to university computers, a university email "
+"address, or Microsoft 365 services, please select a role that provides a "
+"standard AD account."
+msgstr ""
+"Om användaren behöver tillgång till universitetets datorer, en universitets-"
+"e-postadress eller Microsoft 365-tjänster, välj en roll som ger ett standard "
+"AD-konto."
+
+#: kamu/templates/role/account_types.html
+msgid "No user account allowed"
+msgstr "Ingen användarkonto tillåtet"
+
+#: kamu/templates/role/account_types.html
+msgid ""
+"This role does not permit the user to register a University of Helsinki user "
+"account. If the user needs an account, please select the appropriate role "
+"that allows for registration."
+msgstr ""
+"Denna roll tillåter inte användaren att registrera ett användarkonto vid "
+"Helsingfors universitet. Om användaren behöver ett konto, välj den lämpliga "
+"rollen som tillåter registrering."
 
 #: kamu/templates/role/role_detail.html
 msgid "Role details"

@@ -52,6 +52,7 @@
       <dd class="col-sm-8">{{ object.get_notification_language_display }}</dd>
     {% endif %}
   </dl>
+  {% include "role/account_types.html" with role=object %}
   {% if is_inviter %}
     <a href="{% url 'role-invite-identity' object.pk %}" class="btn btn-primary mb-3 me-3">{% trans "Invite a new member" %}</a>
   {% endif %}

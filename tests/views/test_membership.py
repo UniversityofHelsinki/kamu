@@ -829,6 +829,13 @@ class MembershipInviteTests(BaseTestCase):
         self.assertIn(
             "Allows registration of ordinary AD user account with A5e licence", response.content.decode("utf-8")
         )
+        self.role.permissions.create(
+            type=KamuPermission.Type.ACCOUNT, identifier="adminaccount", value="adminaccount", cost=0
+        )
+        response = self.client.get(url)
+        self.assertIn("Allows registration of administration account", response.content.decode("utf-8"))
+        self.assertIn("ordinary AD user account with A5e licence", response.content.decode("utf-8"))
+        self.assertIn("limited user account", response.content.decode("utf-8"))
 
     def _test_join_role_send_email_invite(
         self, preview=False, verify_phone_number="", send_invite_before_approval=True
