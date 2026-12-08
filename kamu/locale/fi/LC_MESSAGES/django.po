@@ -2295,10 +2295,11 @@ msgid ""
 "%(uid)s.\n"
 "\n"
 "From now on, please use this limited user account when logging in to the "
-"services of the University of Helsinki.\n"
+"services of the University of Helsinki. When logging in, you must select the "
+"local login option.\n"
 "\n"
 "For more information on how to use the username, please see the IT Helpdesk "
-"instructions %(help_link)s"
+"instructions 5016."
 msgstr ""
 "Hei,\n"
 "\n"
@@ -2306,10 +2307,10 @@ msgstr ""
 "Sinulle on luotu Helsingin yliopiston kevyttunnus: %(uid)s.\n"
 "\n"
 "Käytä tätä kevyttunnusta jatkossa kirjautuessasi Helsingin yliopiston "
-"palveluihin. \n"
+"palveluihin. Kirjautuessa tulee valita vaihtoehdoksi Paikallinen "
+"kirjautuminen. \n"
 "\n"
-"Saat lisätietoja käyttäjätunnuksen käytöstä IT-Helpdeskin ohjeesta "
-"%(help_link)s"
+"Saat lisätietoja käyttäjätunnuksen käytöstä IT-Helpdeskin ohjeesta 5016."
 
 #: kamu/templates/email/account_created_subject.txt
 msgid "Your limited user account is ready"
@@ -2346,37 +2347,53 @@ msgid ""
 "Hi\n"
 "\n"
 "Your membership in the role %(role)s at the University of Helsinki will end "
-"on %(expire_date)s.\n"
+"on %(expire_date)s. In addition, you may have other memberships that provide "
+"you with a user account or other services provided by the University.\n"
 "\n"
 "If you need the membership to continue, please contact your university "
 "contact person."
 msgstr ""
 "Hei\n"
 "\n"
-"Helsingin yliopiston roolijäsenyytesi päättyy pian.\n"
-"\n"
-"Rooli:\n"
-"%(role)s\n"
-"\n"
-"Päättymispäivä:\n"
-"%(expire_date)s\n"
-"\n"
-"Olethan yhteydessä yliopiston yhteyshenkilöösi, jos jäsenyytesi pitäisi\n"
+"Helsingin yliopiston roolijäsenyytesi %(role)s päättyy %(expire_date)s. "
+"Sinulla voi tämän lisäksi olla muitakin jäsenyyksiä, jotka antavat sinulle "
+"yliopiston käyttäjätunnuksen tai muita palveluita.\n"
+"Olethan yhteydessä yliopiston yhteyshenkilöösi, jos tämän jäsenyyden "
+"pitäisi\n"
 "jatkua."
 
 #: kamu/templates/email/expire_notification_member_message.txt
 #, python-format
 msgid "You were invited by %(inviter)s."
-msgstr "Kutsun sinulle lähetti %(inviter)s."
+msgstr "Alunperin kutsun sinulle lähetti %(inviter)s."
 
 #: kamu/templates/email/expire_notification_member_message.txt
 #, python-format
 msgid "Your membership was approved by %(approver)s."
-msgstr "Roolijäsenyytesi hyväksyi %(approver)s."
+msgstr "Jäsenyytesi hyväksyi %(approver)s."
+
+#: kamu/templates/email/expire_notification_member_message.txt
+#, python-format
+msgid ""
+"You can check all your membership in the University of Helsinki's Kamu "
+"register by logging in to Kamu %(service_link)s."
+msgstr ""
+"Voit tarkistaa kaikki roolijäsenyytesi Helsingin yliopiston Kamu-"
+"rekisterissä kirjautumalla Kamuun %(service_link)s."
+
+#: kamu/templates/email/expire_notification_member_message.txt
+#: kamu/templates/email/invite_email_message.txt
+#: kamu/templates/email/membership_add_message.txt
+#: kamu/templates/email/missing_requirement_message.txt
+msgid ""
+"For more information about Kamu, search for guide 5016 on the Helpdesk's "
+"website."
+msgstr ""
+"Lisätietoja Kamusta saat etsimällä ohjetta 5016 Helpdeskin ohjesivustolta."
 
 #: kamu/templates/email/expire_notification_member_subject.txt
-msgid "Your membership is ending soon"
-msgstr "Jäsenyytesi päättyy pian"
+msgid "Your membership at the university is ending soon"
+msgstr "Jäsenyytesi yliopistolla päättyy pian"
 
 #: kamu/templates/email/expire_notification_role_message.txt
 #, python-format
@@ -2421,16 +2438,25 @@ msgstr "Olet saanut kutsun rooliin Helsingin yliopistolla. "
 
 #: kamu/templates/email/invite_email_message.txt
 msgid ""
-"Register as a member using the personal link below. After registration, you "
-"will receive the services related to your membership, such as your username."
+"Register as a member on Kamu using your personal link below. After "
+"registration, you will receive the services related to your membership, such "
+"as your username."
 msgstr ""
-"Rekisteröidy jäseneksi alla olevan henkilökohtaisen linkin avulla. "
+"Rekisteröidy Kamuun jäseneksi alla olevan henkilökohtaisen linkin avulla. "
 "Rekisteröitymisen jälkeen saat jäsenyyteesi liittyvät palvelut, kuten "
 "esimerkiksi käyttäjätunnuksen."
 
 #: kamu/templates/email/invite_email_message.txt
 msgid "Your personal invitation code is:"
 msgstr "Henkilökohtainen kutsukoodisi on:"
+
+#: kamu/templates/email/invite_email_message.txt
+msgid ""
+"Please note that you may use the invitation code only once. In the future, "
+"you can log in to Kamu using the same method that you use when registering."
+msgstr ""
+"Huomioithan, että kutsukoodi on kertakäyttöinen. Jatkossa voit kirjautua "
+"Kamuun samalla menetelmällä kuin mitä rekisteröitymisessä käytät."
 
 #: kamu/templates/email/invite_email_subject.txt
 msgid "The University of Helsinki welcomes you"
@@ -2487,8 +2513,8 @@ msgstr ""
 "yliopiston Kamu-rekisterissä %(service_link)s."
 
 #: kamu/templates/email/membership_add_subject.txt
-msgid "You’ve been granted a new role"
-msgstr "Sinulle on myönnetty uusi rooli"
+msgid "You’ve been granted a new role at the university"
+msgstr "Sinulle on myönnetty uusi rooli yliopistolla"
 
 #: kamu/templates/email/membership_approved_member_message.txt
 #, python-format
@@ -2583,24 +2609,18 @@ msgid "New Kamu membership awaits approval"
 msgstr "Uusi Kamu-jäsenyys odottaa hyväksyntää"
 
 #: kamu/templates/email/missing_requirement_message.txt
+#, python-format
 msgid ""
 "You have mandatory information missing in the University of Helsinki's Kamu "
-"register. You will not be able to activate a new user account, or the "
-"validity and access rights associated with your old user account will not "
-"continue, until you have logged into Kamu to fulfil these missing "
-"requirements:"
+"register %(service_link)s. You will not be able to activate a new user "
+"account, or the validity and access rights associated with your old user "
+"account will not continue, until you have logged into Kamu to fulfil these "
+"missing requirements:"
 msgstr ""
-"Sinulta puuttuu pakollisia tietoa Helsingin yliopiston Kamu-rekisteristä. Et "
-"saa aktivoitua uutta käyttäjätunnusta tai vanhan käyttäjätunnuksesi "
-"voimassaolo ja käyttövaltuudet eivät jatku, ennen kuin olet käynyt Kamussa "
-"täyttämässä nämä puuttuvat vaatimukset:"
-
-#: kamu/templates/email/missing_requirement_message.txt
-msgid ""
-"For more information about Kamu, search for guide 5016 on the Helpdesk's "
-"website."
-msgstr ""
-"Lisätietoja Kamusta saat etsimällä ohjetta 5016 Helpdeskin ohjesivustolta."
+"Sinulta puuttuu pakollisia tietoa Helsingin yliopiston Kamu-rekisteristä "
+"%(service_link)s. Et saa aktivoitua uutta käyttäjätunnusta tai vanhan "
+"käyttäjätunnuksesi voimassaolo ja käyttövaltuudet eivät jatku, ennen kuin "
+"olet käynyt Kamussa täyttämässä nämä puuttuvat vaatimukset:"
 
 #: kamu/templates/email/missing_requirement_subject.txt
 msgid "Update your information in the University's Kamu register"

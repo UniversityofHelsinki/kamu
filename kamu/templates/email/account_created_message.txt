@@ -2,6 +2,6 @@
 
 A University of Helsinki limited user account has been created for you: {{ uid }}.
 
-From now on, please use this limited user account when logging in to the services of the University of Helsinki.
+From now on, please use this limited user account when logging in to the services of the University of Helsinki. When logging in, you must select the local login option.
 
-For more information on how to use the username, please see the IT Helpdesk instructions {{ help_link }}{% endblocktrans %}
+For more information on how to use the username, please see the IT Helpdesk instructions 5016.{% endblocktrans %}

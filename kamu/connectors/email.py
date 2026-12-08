@@ -210,6 +210,7 @@ def send_expiration_notification_to_member(membership: Membership, email_address
                 "expire_date": membership.expire_date,
                 "inviter": inviter,
                 "approver": approver,
+                "service_link": getattr(settings, "SERVICE_LINK_URL", ""),
             },
         )
     except TemplateDoesNotExist:
@@ -409,6 +410,7 @@ def send_missing_requirement_notification(
             "email/missing_requirement_message.txt",
             {
                 "requirements": requirements,
+                "service_link": getattr(settings, "SERVICE_LINK_URL", ""),
             },
         )
     except TemplateDoesNotExist:

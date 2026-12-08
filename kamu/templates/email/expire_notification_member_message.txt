@@ -1,8 +1,12 @@
 {% load i18n %}{% blocktrans %}Hi
 
-Your membership in the role {{ role }} at the University of Helsinki will end on {{ expire_date }}.
+Your membership in the role {{ role }} at the University of Helsinki will end on {{ expire_date }}. In addition, you may have other memberships that provide you with a user account or other services provided by the University.
 
 If you need the membership to continue, please contact your university contact person.{% endblocktrans %}
 
 {% if inviter %}{% blocktrans %}You were invited by {{ inviter }}.{% endblocktrans %}{% if inviter != approver and approver %}
 {% blocktrans %}Your membership was approved by {{ approver }}.{% endblocktrans %}{% endif %}{% endif %}
+
+{% blocktrans %}You can check all your membership in the University of Helsinki's Kamu register by logging in to Kamu {{ service_link }}.{% endblocktrans %}
+
+{% trans "For more information about Kamu, search for guide 5016 on the Helpdesk's website." %}

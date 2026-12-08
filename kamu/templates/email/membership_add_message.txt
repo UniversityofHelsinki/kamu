@@ -3,3 +3,5 @@
 {% if inviter %}{% blocktrans %}{{ inviter }} has invited you to join the University of Helsinki in the role of {{ role }}.{% endblocktrans %}{% else %}{% trans "You have been added to the role of {{ role }} at the University of Helsinki." %}{% endif %}
 
 {% blocktrans %}You can view your information and the services granted to you in the University of Helsinki’s Kamu register {{ service_link }}."{% endblocktrans %}
+
+{% trans "For more information about Kamu, search for guide 5016 on the Helpdesk's website." %}

@@ -3,9 +3,13 @@
 
 {% if inviter %}{% blocktrans %}{{ inviter }} has invited you to join the University of Helsinki in the role of {% endblocktrans %}{% else %}{% trans "You have been invited to join the University of Helsinki in the role of " %}{% endif %}{{ role }}.{% endif %}
 
-{% if link_url %}{% blocktrans %}Register as a member using the personal link below. After registration, you will receive the services related to your membership, such as your username.{% endblocktrans %}
+{% if link_url %}{% blocktrans %}Register as a member on Kamu using your personal link below. After registration, you will receive the services related to your membership, such as your username.{% endblocktrans %}
 
 {{ link_url }}?token={{ token|urlencode }}
 {% endif %}
 {% trans "Your personal invitation code is:" %}
 {{ token }}
+
+{% trans "For more information about Kamu, search for guide 5016 on the Helpdesk's website." %}
+
+{% trans "Please note that you may use the invitation code only once. In the future, you can log in to Kamu using the same method that you use when registering." %}

@@ -1,1 +1,1 @@
-{% load i18n %}{% trans "Your membership is ending soon" %}
+{% load i18n %}{% trans "Your membership at the university is ending soon" %}

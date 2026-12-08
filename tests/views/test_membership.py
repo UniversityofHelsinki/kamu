@@ -229,7 +229,7 @@ class MembershipViewTests(BaseTestCase):
         response = self.client.post(self.url, {"approve_membership": "approve"}, follow=True)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(mail.outbox), 1)
-        self.assertIn("Register as a member using the personal link below", mail.outbox[0].body)
+        self.assertIn("Register as a member on Kamu using your personal link below", mail.outbox[0].body)
 
     def test_view_membership_approval_list(self):
         response = self.client.get("/membership/approval/")
