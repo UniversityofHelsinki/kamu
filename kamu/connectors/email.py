@@ -189,7 +189,8 @@ def send_verification_email(
         translation.activate(lang)
         subject = render_to_string(f"email/{template}_subject.txt")
         message = render_to_string(f"email/{template}_message.txt", {"token": token})
-    except TemplateDoesNotExist:
+    except TemplateDoesNotExist as e:
+        logger.error("Template does not exist: %s", e)
         return False
     finally:
         translation.activate(cur_language)
