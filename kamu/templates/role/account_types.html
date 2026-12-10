@@ -27,7 +27,8 @@
         <p>{% trans "This role allows the user to register a limited user account. This account grants access solely to the limited web services defined by the assigned role." %}</p>
         <p>{% trans "If the user requires access to university computers, a university email address, or Microsoft 365 services, please select a role that provides a standard AD account." %}</p>
     </div>
-{% else %}
+{% endif %}
+{% if not role.allowed_external_account_types and not role.allowed_kamu_creatable_account_types %}
     <div class="alert alert-info" role="alert">
         <h3>{% trans "No user account allowed" %}</h3>
         <p>{% trans "This role does not permit the user to register a University of Helsinki user account. If the user needs an account, please select the appropriate role that allows for registration." %}</p>
