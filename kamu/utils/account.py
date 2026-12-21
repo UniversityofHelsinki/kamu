@@ -62,14 +62,15 @@ def get_creatable_accounts(identity: Identity, include_external: bool = True) ->
     for account_type in set(account_permission_types) - set(existing_account_types):
         action = settings.ACCOUNT_ACTIONS.get(account_type, "")
         if action and (action == "create" or include_external):
+            if account_type in Account.Type and action == "create":
+                name: StrOrPromise = Account.Type(account_type).label
+            else:
+                account_permission = account_permissions.filter(value=account_type).first()
+                name = account_permission.name() if account_permission else account_type
             creatable_accounts.append(
                 {
                     "type": account_type,
-                    "name": (
-                        Account.Type(account_type).label
-                        if account_type in Account.Type and action == "create"
-                        else account_permissions.get(value=account_type).name()
-                    ),
+                    "name": name,
                     "action": action,
                 }
             )

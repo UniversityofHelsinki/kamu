@@ -12,6 +12,7 @@ from django.core import mail
 from django.test import Client, override_settings
 
 from kamu.models.account import Account, AccountSynchronization
+from kamu.models.role import Permission as RolePermission
 from tests.setup import BaseTestCase
 
 
@@ -54,6 +55,22 @@ class AccountTests(BaseTestCase):
         response = self.client.get(f"/identity/{self.identity.pk}/account/")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Manage in external service", response.content.decode("utf-8"))
+
+    def test_view_account_multiple_same_permissions_create_one_link(self):
+        self.permission_account = self.create_permission("account")
+        self.role.permissions.add(self.permission_account)
+        another_permission = RolePermission.objects.create(
+            identifier="another_permission",
+            name_en="TEST_PERMISSION",
+            type=self.permission_account.type,
+            value=self.permission_account.value,
+            cost=0,
+        )
+        self.role.permissions.add(another_permission)
+        response = self.client.get(f"/identity/{self.identity.pk}/account/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(self.permission_account.name(), response.content.decode("utf-8"))
+        self.assertNotIn(another_permission.name(), response.content.decode("utf-8"))
 
     def test_view_account_create_view(self):
         response = self.client.get(f"/identity/{self.identity.pk}/account/lightaccount/")
